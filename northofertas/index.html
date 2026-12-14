@@ -1,0 +1,301 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0B1F3A">
+<meta name="description" content="NorthOfertas: sistema interno da TrueNorth que organiza, confere e agenda a divulgação de ofertas como afiliado.">
+<title>NorthOfertas · A direção certa para as melhores ofertas</title>
+<style>
+:root{
+  --navy:#0B1F3A;--navy-2:#16335C;--sun:#F2B705;--paper:#F4F6F9;--slate:#5B6675;--line:#DCE1E8;--white:#fff;
+  --ink:#0B1F3A;--radius:10px;
+  --sans:"Avenir Next","Segoe UI","Helvetica Neue",Roboto,Arial,sans-serif;
+  --mono:ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace;
+}
+*{box-sizing:border-box}
+html{-webkit-tap-highlight-color:transparent;-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;font:17px/1.6 var(--sans);color:var(--ink);background:var(--paper)}
+a{color:inherit;touch-action:manipulation}
+a:focus-visible{outline:3px solid var(--sun);outline-offset:3px;border-radius:4px}
+.wrap{max-width:68rem;margin:0 auto;padding:0 clamp(1.1rem,4vw,2.5rem)}
+p{max-width:38rem}
+
+/* cabeçalho */
+header{background:var(--navy);color:var(--white);padding-top:env(safe-area-inset-top,0px)}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding-block:1rem}
+.marca{display:flex;align-items:center;gap:.55rem;font-weight:700;font-size:1.15rem;letter-spacing:-.01em;text-decoration:none}
+.marca svg{flex:none}
+.marca b{color:var(--sun);font-weight:700}
+nav{display:flex;gap:1.3rem;font-size:.95rem}
+nav a{text-decoration:none;color:#C9D3E1}
+@media (hover:hover) and (pointer:fine){nav a:hover{color:var(--white);text-decoration:underline;text-decoration-color:var(--sun);text-underline-offset:6px}}
+@media (max-width:760px){nav{display:none}}
+
+/* abertura */
+.abertura{background:var(--navy);color:var(--white);padding:clamp(3rem,9vw,6.5rem) 0 clamp(3.5rem,9vw,6rem);position:relative;overflow:hidden}
+.abertura .wrap{display:grid;grid-template-columns:1.25fr .75fr;gap:2.5rem;align-items:center}
+.abertura h1{font-size:clamp(2.4rem,6.4vw,4.6rem);line-height:1.02;letter-spacing:-.035em;margin:0 0 1.4rem;font-weight:700;max-width:13ch}
+.abertura h1 span{display:block;color:var(--sun)}
+.abertura p{color:#C9D3E1;font-size:1.12rem;margin:0 0 1.8rem}
+.situacao{display:inline-flex;align-items:center;gap:.6rem;border:1px solid #34507A;border-radius:999px;padding:.45rem .95rem;font-size:.92rem;color:#E4EAF2}
+.situacao i{width:.6rem;height:.6rem;border-radius:50%;background:var(--sun);flex:none}
+.bussola{width:100%;max-width:300px;justify-self:end;color:#34507A}
+@media (max-width:760px){.abertura .wrap{grid-template-columns:1fr}.bussola{display:none}}
+
+/* seções */
+section{padding:clamp(3rem,7vw,5rem) 0;border-bottom:1px solid var(--line)}
+h2{font-size:clamp(1.6rem,3.4vw,2.25rem);letter-spacing:-.02em;line-height:1.15;margin:0 0 1rem;max-width:22ch}
+h3{font-size:1.1rem;margin:0 0 .35rem;letter-spacing:-.005em}
+.lead{color:var(--slate);font-size:1.08rem}
+.duas{display:grid;grid-template-columns:1fr 1fr;gap:clamp(1.5rem,5vw,4rem)}
+@media (max-width:760px){.duas{grid-template-columns:1fr}}
+
+/* sequência do motor */
+ol.motor{list-style:none;counter-reset:passo;margin:2rem 0 0;padding:0;display:grid;gap:0}
+ol.motor li{counter-increment:passo;display:grid;grid-template-columns:3rem 1fr;gap:1rem;padding:1.15rem 0;border-top:1px solid var(--line)}
+ol.motor li::before{content:counter(passo);font:700 1.05rem/2.4rem var(--sans);width:2.4rem;height:2.4rem;text-align:center;border-radius:50%;background:var(--navy);color:var(--sun)}
+ol.motor p{margin:0;color:var(--slate)}
+
+/* recursos */
+.recursos{display:grid;grid-template-columns:repeat(2,1fr);gap:0 3rem;margin-top:2rem}
+.recurso{padding:1.25rem 0 1.25rem 1.1rem;border-left:3px solid var(--line)}
+.recurso.destaque{border-left-color:var(--sun)}
+.recurso p{margin:0;color:var(--slate)}
+.selo{display:inline-block;font-size:.78rem;font-weight:600;color:var(--navy);background:#FFF3C4;border:1px solid #E9C960;border-radius:5px;padding:.05rem .45rem;margin-left:.35rem;vertical-align:.12em;white-space:nowrap}
+@media (max-width:760px){.recursos{grid-template-columns:1fr}}
+
+/* demonstração do painel */
+.demo{background:var(--white)}
+.janela{margin-top:2rem;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;background:var(--paper);box-shadow:0 18px 40px -24px rgba(11,31,58,.45)}
+.faixa{background:repeating-linear-gradient(-45deg,var(--sun) 0 14px,#FFD34D 14px 28px);color:var(--navy);font-weight:700;font-size:.92rem;padding:.55rem 1rem;text-align:center}
+.topo{display:flex;justify-content:space-between;align-items:center;gap:1rem;background:var(--navy);color:var(--white);padding:.7rem 1rem;font-size:.92rem}
+.topo span{color:#C9D3E1}
+.painel{display:grid;grid-template-columns:1.6fr 1fr;gap:1rem;padding:1rem}
+@media (max-width:860px){.painel{grid-template-columns:1fr}}
+.caixa{background:var(--white);border:1px solid var(--line);border-radius:8px;padding:1rem;min-width:0}
+.caixa h3{font-size:.98rem;margin-bottom:.75rem}
+.tabela{width:100%;border-collapse:collapse;font-size:.9rem}
+.tabela th{text-align:left;font-weight:600;color:var(--slate);border-bottom:1px solid var(--line);padding:.4rem .5rem .4rem 0}
+.tabela td{border-bottom:1px solid var(--line);padding:.55rem .5rem .55rem 0;vertical-align:top}
+.tabela td.num{white-space:nowrap;font-variant-numeric:tabular-nums}
+@media (max-width:600px){
+  .tabela thead{display:none}
+  .tabela tr{display:grid;grid-template-columns:1fr auto;gap:.2rem .75rem;padding:.7rem 0;border-bottom:1px solid var(--line)}
+  .tabela td{border:0;padding:0}
+  .tabela td:nth-child(3){color:var(--slate);font-size:.84rem}
+  .tabela td:nth-child(2),.tabela td:nth-child(4){text-align:right}
+}
+.caixa p{margin:0;color:var(--slate);font-size:.92rem}
+.st{display:inline-block;font-size:.78rem;border-radius:5px;padding:.05rem .45rem;white-space:nowrap}
+.st.ok{background:#E3F1E7;color:#1E5631}
+.st.esp{background:#FFF3C4;color:#6B5200}
+.st.blq{background:#F7E1E1;color:#7A1F1F}
+.fila{list-style:none;margin:0;padding:0;font-size:.9rem}
+.fila li{display:flex;justify-content:space-between;gap:.8rem;padding:.5rem 0;border-bottom:1px solid var(--line)}
+.fila li span:first-child{font-variant-numeric:tabular-nums;font-weight:600}
+.msg{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:1rem;align-items:start}
+@media (max-width:860px){.msg{grid-template-columns:1fr}}
+.bolha{background:#EAF2FB;border:1px solid #CFE0F3;border-radius:12px 12px 12px 4px;padding:.9rem 1rem;font-size:.92rem;max-width:30rem}
+.bolha strong{display:block}
+.bolha .link{display:block;font-family:var(--mono);font-size:.82rem;color:var(--navy-2);overflow-wrap:anywhere;margin:.4rem 0}
+.bolha small{color:var(--slate)}
+.nota{color:var(--slate);font-size:.9rem;margin:1rem 1rem 1.2rem}
+
+/* situação atual */
+.lista{list-style:none;margin:1rem 0 0;padding:0}
+.lista li{padding:.6rem 0 .6rem 1.7rem;border-top:1px solid var(--line);position:relative;color:var(--ink)}
+.lista li::before{position:absolute;left:0;top:.6rem;font-weight:700}
+.lista.feito li::before{content:"✓";color:#1E7A3E}
+.lista.limite li::before{content:"!";color:#9A6B00;width:1.1rem;text-align:center}
+
+/* rodapé */
+footer{background:var(--navy);color:#C9D3E1;padding:2.5rem 0 calc(2.5rem + env(safe-area-inset-bottom,0px));font-size:.92rem}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:1.5rem}
+footer strong{color:var(--white)}
+footer .assinatura{color:var(--sun);font-weight:600}
+footer p{margin:.3rem 0}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap bar">
+    <a class="marca" href="#inicio" aria-label="NorthOfertas, início">
+      <svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="14.5" fill="none" stroke="#F2B705" stroke-width="2"/><path d="M16 4.5 20 16h-8z" fill="#F2B705"/><path d="M16 27.5 12 16h8z" fill="#C9D3E1"/></svg>
+      <span>North<b>Ofertas</b></span>
+    </a>
+    <nav aria-label="Seções">
+      <a href="#o-que-e">O que é</a>
+      <a href="#como-funciona">Como funciona</a>
+      <a href="#painel">Painel</a>
+      <a href="#situacao">Situação atual</a>
+    </nav>
+  </div>
+</header>
+
+<main id="inicio">
+  <div class="abertura">
+    <div class="wrap">
+      <div>
+        <h1>A direção certa <span>para as melhores ofertas.</span></h1>
+        <p>O NorthOfertas é o sistema interno da TrueNorth que organiza, confere e agenda a divulgação de ofertas como afiliado, com o link sempre visível e a publicidade sempre identificada.</p>
+        <div class="situacao"><i aria-hidden="true"></i>Em validação: publicações comerciais desligadas</div>
+      </div>
+      <svg class="bussola" viewBox="0 0 200 200" role="img" aria-label="Bússola apontando para o norte">
+        <circle cx="100" cy="100" r="92" fill="none" stroke="currentColor" stroke-width="1.5"/>
+        <circle cx="100" cy="100" r="70" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="2 6"/>
+        <path d="M100 8v14M100 178v14M8 100h14M178 100h14" stroke="currentColor" stroke-width="2"/>
+        <path d="M100 30 116 100H84z" fill="#F2B705"/>
+        <path d="M100 170 84 100h32z" fill="#34507A"/>
+        <circle cx="100" cy="100" r="6" fill="#0B1F3A" stroke="#F2B705" stroke-width="3"/>
+        <text x="100" y="52" text-anchor="middle" font-family="Avenir Next, Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" fill="#0B1F3A">N</text>
+      </svg>
+    </div>
+  </div>
+
+  <section id="o-que-e">
+    <div class="wrap duas">
+      <div>
+        <h2>Um painel interno para divulgar ofertas com responsabilidade</h2>
+        <p class="lead">A TrueNorth participa do Programa de Afiliados e Criadores do Mercado Livre e divulga ofertas no próprio canal do Telegram. O NorthOfertas cuida do trabalho de bastidor.</p>
+      </div>
+      <div>
+        <h3>Finalidade comercial</h3>
+        <p>Recomendar produtos com bom preço e receber comissão quando alguém compra pelo link de afiliado. O sistema não vende, não compra, não responde clientes e não altera anúncios de ninguém.</p>
+        <h3>Quem usa</h3>
+        <p>Somente a equipe da TrueNorth, num painel com login. Não existe área para o público, e esta página não dá acesso a ele.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="como-funciona">
+    <div class="wrap">
+      <h2>Como o motor de ofertas trabalha</h2>
+      <p class="lead">Cada oferta percorre o mesmo caminho, e qualquer dúvida no meio do caminho bloqueia a publicação.</p>
+      <ol class="motor">
+        <li><div><h3>Cadastro do produto e do link</h3><p>A equipe registra o anúncio e o link de afiliado gerado na central oficial do programa. O link é guardado exatamente como foi gerado: sem encurtar e sem alterar.</p></div></li>
+        <li><div><h3>Conferência de preço e disponibilidade</h3><p>O preço só vale quando confirmado pela equipe ou consultado na API oficial, dentro do prazo. Consultar de novo o próprio banco de dados não conta como conferência.</p></div></li>
+        <li><div><h3>Regras do motor</h3><p>Desconto só com origem comprovada, preço dentro da validade, canal autorizado e texto de publicidade aprovado. Faltou um item, a oferta não sai.</p></div></li>
+        <li><div><h3>Fila e agendamento</h3><p>As ofertas aprovadas entram numa fila com intervalo mínimo entre envios e horários permitidos, sem disparos em massa.</p></div></li>
+        <li><div><h3>Publicação no Telegram</h3><p>A mensagem traz só informações do anúncio, a identificação #publi e o link de afiliado por extenso. O clique é sempre da pessoa.</p></div></li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="recursos">
+    <div class="wrap">
+      <h2>Recursos do sistema</h2>
+      <div class="recursos">
+        <div class="recurso destaque">
+          <h3>Consulta de preços e disponibilidade <span class="selo">integração em validação</span></h3>
+          <p>Leitura de preço de venda e disponibilidade pela API oficial do Mercado Livre, com autorização OAuth 2.0 e PKCE, somente leitura. Ainda não foi validada com credencial real.</p>
+        </div>
+        <div class="recurso">
+          <h3>Organização de links de afiliado</h3>
+          <p>Cada produto guarda o endereço do anúncio e o link de afiliado separadamente. Links encurtados ou de domínios desconhecidos são recusados no cadastro.</p>
+        </div>
+        <div class="recurso">
+          <h3>Agendamento de publicações</h3>
+          <p>Fila com intervalo configurável, horários permitidos e pausa geral. Itens com problema voltam para a fila com o motivo registrado.</p>
+        </div>
+        <div class="recurso">
+          <h3>Integração com Telegram</h3>
+          <p>Envio pela Bot API oficial. O canal de testes usa um bot próprio e nunca recebe link de afiliado; o canal oficial usa outro bot, com permissão apenas para publicar.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="painel" class="demo">
+    <div class="wrap">
+      <h2>Como o painel se parece</h2>
+      <p class="lead">Reprodução do painel interno com dados fictícios. Os produtos, preços e horários abaixo foram inventados para esta demonstração.</p>
+      <div class="janela" role="figure" aria-label="Demonstração do painel com dados fictícios">
+        <div class="faixa">Modo simulação: dados fictícios, nada é publicado</div>
+        <div class="topo"><strong>NorthOfertas · Painel</strong><span>Exemplo</span></div>
+        <div class="painel">
+          <div class="caixa">
+            <h3>Ofertas em conferência</h3>
+                          <table class="tabela">
+                <thead><tr><th>Produto (fictício)</th><th>Preço</th><th>Origem do preço</th><th>Situação</th></tr></thead>
+                <tbody>
+                  <tr><td>Fone sem fio Exemplo A</td><td class="num">R$ 129,90</td><td>Confirmado pela equipe</td><td><span class="st ok">Pronta</span></td></tr>
+                  <tr><td>Garrafa térmica Exemplo B</td><td class="num">R$ 59,90</td><td>API oficial (em validação)</td><td><span class="st esp">Aguardando</span></td></tr>
+                  <tr><td>Mochila Exemplo C</td><td class="num">R$ 189,00</td><td>Prazo vencido</td><td><span class="st blq">Bloqueada</span></td></tr>
+                </tbody>
+              </table>
+          </div>
+          <div class="caixa">
+            <h3>Fila de agendamento</h3>
+            <ul class="fila">
+              <li><span>09:00</span><span>Fone sem fio Exemplo A</span></li>
+              <li><span>12:30</span><span>Garrafa térmica Exemplo B</span></li>
+              <li><span>18:00</span><span>Pausa: fora do horário</span></li>
+            </ul>
+          </div>
+          <div class="msg">
+            <div class="caixa">
+              <h3>Prévia da mensagem no Telegram</h3>
+              <div class="bolha">
+                <strong>Fone sem fio Exemplo A</strong>
+                Por R$ 129,90 (preço conferido às 08:52).
+                <span class="link">[o link de afiliado aparece aqui, por extenso]</span>
+                <small>#publi · Link de afiliado: a NorthOfertas pode receber comissão se você comprar por este link.</small>
+              </div>
+            </div>
+            <div class="caixa">
+              <h3>Por que a Mochila Exemplo C não sai</h3>
+              <p>O preço foi conferido há mais tempo do que o prazo permite. Antes de publicar, alguém precisa conferir de novo no anúncio ou pela API.</p>
+            </div>
+          </div>
+        </div>
+        <p class="nota">Imagem ilustrativa montada para esta página. O painel real fica em ambiente privado, com login.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="situacao">
+    <div class="wrap duas">
+      <div>
+        <h2>O que já funciona</h2>
+        <ul class="lista feito">
+          <li>Cadastro de produtos e links, com validação de domínio</li>
+          <li>Motor de regras com bloqueio por falta de conferência</li>
+          <li>Fila com intervalo, horários e pausa</li>
+          <li>Envio ao canal de testes do Telegram, com bot separado</li>
+          <li>Modo simulação ligado por padrão, com aviso em todas as telas</li>
+          <li>Tokens guardados criptografados e nunca exibidos</li>
+        </ul>
+      </div>
+      <div>
+        <h2>Limitações atuais</h2>
+        <ul class="lista limite">
+          <li>Consulta pela API oficial em validação: ainda sem teste com credencial real</li>
+          <li>Publicações comerciais desligadas até a conferência das regras do programa</li>
+          <li>WhatsApp apenas com envio manual</li>
+          <li>Sem imagens de produto, por ainda não haver autorização</li>
+          <li>Comissão mostrada sempre como estimativa</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <p><strong>NorthOfertas</strong>: a direção certa para as melhores ofertas.</p>
+      <p class="assinatura">Powered by TrueNorth</p>
+    </div>
+    <div>
+      <p>Projeto independente da TrueNorth. As marcas citadas pertencem aos seus donos.</p>
+      <p>Esta página não usa cookies, scripts nem rastreadores.</p>
+    </div>
+  </div>
+</footer>
+</body>
+</html>
